@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Hamro Nagar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: white;
+            width: 90%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+
+        h1 {
+            color: #123b70;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #26364b;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd6e3;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #174ea6;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #123b70;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #174ea6;
+        }
+
+        .error {
+            background: #ffe3e3;
+            color: #b42323;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            text-decoration: none;
+            color: #174ea6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>HAMRO NAGAR</h1>
+
+        <p class="subtitle">Administrator Login Portal</p>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+
+            <label for="pin">Administrator PIN</label>
+
+            <input
+                type="password"
+                id="pin"
+                name="pin"
+                placeholder="Enter your admin PIN"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back">
+            Back to Homepage
+        </a>
+
+    </div>
+
+</body>
+</html>

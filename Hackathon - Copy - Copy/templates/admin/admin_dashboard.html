@@ -1,0 +1,57 @@
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+
+<section id="admin" class="admin-section container" hidden>
+
+    <div class="admin-header">
+
+        <div>
+            <p class="admin-label">ADMINISTRATOR PORTAL</p>
+            <h2>Admin Dashboard</h2>
+            <p>Manage and monitor community complaints.</p>
+        </div>
+
+        <button id="adminLogoutBtn"
+                class="btn secondary-btn">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- ADMIN STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Reports</span>
+            <h3 id="adminTotal">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending</span>
+            <h3 id="adminPending">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <span>Resolved</span>
+            <h3 id="adminResolved">0</h3>
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN FILTER -->
+
+    <div class="admin-heading">
+        <h3>Manage Community Reports</h3>
+
+        <button id="refreshAdminBtn"
+                class="btn secondary-btn">
+            Refresh Reports
+        </button>
+    </div>
+
+    <div id="adminList" class="admin-list"></div>
+
+</section>
