@@ -144,17 +144,6 @@
     }
   }
 
-  @keyframes cardPopIn {
-    from {
-      opacity: 0;
-      transform: translate(-12px, 14px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
   .navbar.anim-ready {
     animation: navSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -167,11 +156,6 @@
   .hero.ready .hero-media-wrap {
     animation: portraitReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--d, 0.25s);
-  }
-
-  .hero.ready .portrait-card {
-    animation: cardPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--d, 0.65s);
   }
 
   /* Hero Section */
@@ -274,48 +258,18 @@
   .stat-item strong { display: block; font-size: 1.65rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
   .stat-item span { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
 
-  /* Portrait */
+  /* Portrait (plain, no frame/template) */
   .hero-media-wrap { position: relative; max-width: 410px; width: 100%; margin-left: auto; }
-  .hero-media-wrap::before {
-    content: '';
-    position: absolute;
-    inset: 16px -16px -16px 16px;
-    border: 2px solid rgba(15, 138, 114, 0.28);
-    border-radius: 20px;
-    z-index: 0;
-  }
   .hero-media {
     position: relative;
-    z-index: 1;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 18px;
     overflow: hidden;
-    background: #edf2f1;
-    box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.16);
   }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .portrait-card {
-    position: absolute;
-    z-index: 2;
-    left: -24px;
-    bottom: 24px;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--brand);
-    border-radius: 10px;
-    padding: 12px 18px;
-    box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.15);
-  }
-  .portrait-card strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); }
-  .portrait-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hero-media img { width: 100%; height: auto; display: block; }
 
   @media (max-width: 880px) {
     .hero { grid-template-columns: 1fr; padding: 40px 6% 72px; gap: 44px; }
     .hero-media-wrap { margin: 0 auto; max-width: 360px; }
-    .portrait-card { left: 12px; bottom: 12px; }
     .stats { gap: 24px; }
   }
 
@@ -336,7 +290,6 @@
     .hero-media-wrap { order: -1; max-width: 340px; }
     .hero-subtitle { margin-inline: auto; }
     .hero-actions { justify-content: center; }
-    .portrait-card { text-align: left; }
   }
   @media (max-width: 520px) {
     .navbar { justify-content: space-around; padding: 0 6px; }
@@ -353,8 +306,7 @@
     .navbar.anim-ready,
     .top.reveal .signature-banner,
     .hero.ready .anim-item,
-    .hero.ready .hero-media-wrap,
-    .hero.ready .portrait-card {
+    .hero.ready .hero-media-wrap {
       animation: none;
       opacity: 1;
       transform: none;
@@ -469,10 +421,6 @@
       <div class="hero-media-wrap" style="--d: 0.32s;">
         <div class="hero-media">
           <img src="photo.jpeg" alt="Dev Raj Tamang">
-        </div>
-        <div class="portrait-card" style="--d: 0.68s;">
-          <strong>Dev Raj Tamang</strong>
-          <span>Serving the People</span>
         </div>
       </div>
     </section>
