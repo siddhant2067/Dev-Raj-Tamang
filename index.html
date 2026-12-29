@@ -403,8 +403,12 @@
     width: auto;
     max-width: min(230px, 46vw);
     object-fit: contain;
-    border-radius: 6px;
-    mix-blend-mode: screen;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    mix-blend-mode: lighten;
   }
   @media (max-width: 640px) {
     .navbar a.logo { float: left; margin: 7px 12px; max-height: 42px; }
