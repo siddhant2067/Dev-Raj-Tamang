@@ -65,9 +65,11 @@
     z-index: 20;
     background: var(--nav);
     display: flex;
+    align-items: center;
     justify-content: safe flex-end;
     gap: 4px;
     padding: 0 12px;
+    min-height: 56px;
     overflow-x: auto;
   }
   .navbar a {
@@ -376,11 +378,37 @@
     .navbar.open a { display: block; }
   }
 
-  /* Logo on the left of the menu */
-  .navbar a.logo { display: block; margin: 6px auto 6px 0; padding: 0; border: 0; background: none; flex-shrink: 0; }
-  .logo img { display: block; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+  /* Logo + text banner on the left of the menu */
+  .navbar a.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px auto 6px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    flex-shrink: 0;
+    max-height: 44px;
+    overflow: hidden;
+  }
+  .navbar a.logo:hover,
+  .navbar a.logo:focus-visible {
+    background: none;
+  }
+  .logo img { display: block; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; flex-shrink: 0; }
+  .logo .brand-text {
+    display: block;
+    height: 36px;
+    max-height: 36px;
+    width: auto;
+    max-width: min(230px, 46vw);
+    object-fit: contain;
+    border-radius: 6px;
+    mix-blend-mode: screen;
+  }
   @media (max-width: 640px) {
-    .navbar a.logo { float: left; margin: 7px 12px; }
+    .navbar a.logo { float: left; margin: 7px 12px; max-height: 42px; }
+    .logo .brand-text { height: 32px; max-height: 32px; max-width: 155px; }
   }
 </style>
 </head>
@@ -389,7 +417,10 @@
 <main id="home">
     <!-- Menu: add or remove topics here -->
     <nav class="navbar anim-ready">
-      <a class="logo" href="index.html"><img src="icon.jpg" alt="Home"></a>
+      <a class="logo" href="index.html">
+        <img src="icon.jpg" alt="Home">
+        <img src="text.jpg" alt="देवराज तामाङ — Dev Raj Tamang" class="brand-text">
+      </a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><span></span></button>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
