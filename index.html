@@ -58,11 +58,8 @@
   }
   canvas { display: block; width: 100%; height: 100%; }
 
-  /* Sticky header: red menu + signature */
+  /* Signature (top of page only) */
   .top {
-    position: sticky;
-    top: 0;
-    z-index: 20;
     width: 100%;
     padding: 0 0 8px;
     background: rgba(255, 255, 255, 0.96);
@@ -73,6 +70,9 @@
 
   /* Red menu bar */
   .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     background: var(--red);
     display: flex;
     justify-content: safe flex-end;
@@ -280,7 +280,6 @@
 <body>
 
 <main id="home">
-  <header class="top" id="site-header">
     <!-- Red menu: add or remove topics here -->
     <nav class="navbar">
       <a href="#home">Home</a>
@@ -290,6 +289,8 @@
       <a href="#news">News</a>
       <a href="#contact">Contact</a>
     </nav>
+
+  <header class="top" id="site-header">
     <img src="signature.png" alt="Dev Raj Tamang" class="signature-banner">
   </header>
 
@@ -345,13 +346,14 @@
 <script>
 const intro = document.getElementById('intro');
 const header = document.getElementById('site-header');
+const navbar = document.querySelector('.navbar');
 const hero = document.getElementById('hero');
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 
-// Stop the sticky header from covering section titles
+// Stop the sticky menu from covering section titles
 function setScrollOffset() {
-  document.documentElement.style.scrollPaddingTop = header.offsetHeight + 'px';
+  document.documentElement.style.scrollPaddingTop = navbar.offsetHeight + 'px';
 }
 window.addEventListener('load', setScrollOffset);
 window.addEventListener('resize', setScrollOffset);
