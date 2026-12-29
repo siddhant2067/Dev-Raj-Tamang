@@ -294,6 +294,23 @@
     html { scroll-behavior: auto; }
     .hero, .hero-media img { transition: none; }
   }
+
+  /* Mobile menu */
+  .menu-btn { display: none; }
+  @media (max-width: 640px) {
+    .navbar { display: block; overflow: visible; padding: 0; text-align: right; }
+    .menu-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; margin: 4px 8px; background: none; border: 0; cursor: pointer; }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 24px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s; }
+    .menu-btn span { position: relative; }
+    .menu-btn span::before, .menu-btn span::after { content: ''; position: absolute; left: 0; }
+    .menu-btn span::before { transform: translateY(-7px); }
+    .menu-btn span::after { transform: translateY(7px); }
+    .open .menu-btn span { background: transparent; }
+    .open .menu-btn span::before { transform: rotate(45deg); }
+    .open .menu-btn span::after { transform: rotate(-45deg); }
+    .navbar a { display: none; margin: 0; padding: 15px 24px; border-radius: 0; font-size: 16px; text-align: right; border-top: 1px solid rgba(255,255,255,.18); }
+    .navbar.open a { display: block; }
+  }
 </style>
 </head>
 <body>
@@ -301,6 +318,7 @@
 <main id="home">
     <!-- Menu: add or remove topics here -->
     <nav class="navbar">
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><span></span></button>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="priorities.html">Priorities</a>
@@ -419,21 +437,3 @@ function start(img) {
       ctx.globalAlpha = 1 - move;
       ctx.translate(p.x + size / 2 + p.dx * move, p.y + size / 2 + p.dy * move);
       ctx.rotate(p.spin * move);
-      ctx.drawImage(img, cx + p.x / scale, cy + p.y / scale, size / scale, size / scale,
-        -s / 2, -s / 2, s, s);
-      ctx.restore();
-    }
-
-    if (alive) requestAnimationFrame(frame);
-    else finishIntro();
-  }
-  requestAnimationFrame(frame);
-}
-
-const photo = new Image();
-photo.onload = () => start(photo);
-photo.onerror = () => finishIntro();
-photo.src = 'photo.jpeg';
-</script>
-</body>
-</html>
