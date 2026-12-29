@@ -69,8 +69,9 @@
     justify-content: safe flex-end;
     gap: 4px;
     padding: 0 12px;
-    min-height: 56px;
-    overflow-x: auto;
+    height: 60px;
+    max-height: 60px;
+    overflow: hidden;
   }
   .navbar a {
     color: #fff;
@@ -364,7 +365,7 @@
   /* Mobile menu */
   .menu-btn { display: none; }
   @media (max-width: 640px) {
-    .navbar { display: block; overflow: visible; padding: 0; text-align: right; }
+    .navbar { display: block; height: auto; max-height: none; overflow: visible; padding: 0; text-align: right; }
     .menu-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; margin: 4px 8px; background: none; border: 0; cursor: pointer; }
     .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 24px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s; }
     .menu-btn span { position: relative; }
@@ -383,25 +384,26 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin: 6px auto 6px 0;
+    margin: 0 auto 0 0;
     padding: 0;
     border: 0;
     background: none;
     flex-shrink: 0;
-    max-height: 48px;
+    height: 100%;
+    max-height: 60px;
     overflow: hidden;
   }
   .navbar a.logo:hover,
   .navbar a.logo:focus-visible {
     background: none;
   }
-  .logo img { display: block; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; flex-shrink: 0; }
+  .logo img { display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; flex-shrink: 0; }
   .logo .brand-text {
     display: block;
-    height: 44px;
-    max-height: 44px;
+    height: 56px;
+    max-height: 100%;
     width: auto;
-    max-width: min(285px, 54vw);
+    max-width: min(380px, 60vw);
     object-fit: contain;
     border: 0;
     border-radius: 0;
@@ -411,8 +413,9 @@
     mix-blend-mode: lighten;
   }
   @media (max-width: 640px) {
-    .navbar a.logo { float: left; margin: 7px 12px; max-height: 44px; gap: 3px; }
-    .logo .brand-text { height: 38px; max-height: 38px; max-width: 195px; }
+    .navbar a.logo { float: left; margin: 4px 12px; height: 48px; max-height: 48px; gap: 3px; }
+    .logo img { width: 40px; height: 40px; }
+    .logo .brand-text { height: 44px; max-height: 44px; max-width: 230px; }
   }
 </style>
 </head>
