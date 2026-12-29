@@ -311,6 +311,13 @@
     .navbar a { display: none; margin: 0; padding: 15px 24px; border-radius: 0; font-size: 16px; text-align: right; border-top: 1px solid rgba(255,255,255,.18); }
     .navbar.open a { display: block; }
   }
+
+  /* Logo on the left of the menu */
+  .navbar a.logo { display: block; margin: 6px auto 6px 0; padding: 0; border: 0; background: none; flex-shrink: 0; }
+  .logo img { display: block; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+  @media (max-width: 640px) {
+    .navbar a.logo { float: left; margin: 7px 12px; }
+  }
 </style>
 </head>
 <body>
@@ -318,6 +325,7 @@
 <main id="home">
     <!-- Menu: add or remove topics here -->
     <nav class="navbar">
+      <a class="logo" href="index.html"><img src="icon.jpg" alt="Home"></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><span></span></button>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
