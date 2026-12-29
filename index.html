@@ -437,3 +437,21 @@ function start(img) {
       ctx.globalAlpha = 1 - move;
       ctx.translate(p.x + size / 2 + p.dx * move, p.y + size / 2 + p.dy * move);
       ctx.rotate(p.spin * move);
+      ctx.drawImage(img, cx + p.x / scale, cy + p.y / scale, size / scale, size / scale,
+        -s / 2, -s / 2, s, s);
+      ctx.restore();
+    }
+
+    if (alive) requestAnimationFrame(frame);
+    else finishIntro();
+  }
+  requestAnimationFrame(frame);
+}
+
+const photo = new Image();
+photo.onload = () => start(photo);
+photo.onerror = () => finishIntro();
+photo.src = 'photo.jpeg';
+</script>
+</body>
+</html>
