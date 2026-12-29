@@ -107,6 +107,70 @@
     100% { clip-path: inset(0 0% 0 0); opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  /* Staggered Opening Animations */
+  @keyframes elementFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes navSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes portraitReveal {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes cardPopIn {
+    from {
+      opacity: 0;
+      transform: translate(-12px, 14px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+
+  .navbar.anim-ready {
+    animation: navSlideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero.ready .anim-item {
+    animation: elementFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  .hero.ready .hero-media-wrap {
+    animation: portraitReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0.25s);
+  }
+
+  .hero.ready .portrait-card {
+    animation: cardPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0.65s);
+  }
+
   /* Hero Section */
   .hero-wrap {
     position: relative;
@@ -283,6 +347,16 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hero, .hero-media img { transition: none; }
+    .navbar.anim-ready,
+    .top.reveal .signature-banner,
+    .hero.ready .anim-item,
+    .hero.ready .hero-media-wrap,
+    .hero.ready .portrait-card {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+    }
   }
 
   /* Mobile menu */
@@ -314,7 +388,7 @@
 
 <main id="home">
     <!-- Menu: add or remove topics here -->
-    <nav class="navbar">
+    <nav class="navbar anim-ready">
       <a class="logo" href="index.html"><img src="icon.jpg" alt="Home"></a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.parentNode.classList.toggle('open'))"><span></span></button>
       <a href="index.html">Home</a>
@@ -332,33 +406,33 @@
   <div class="hero-wrap">
     <section class="hero ready" id="hero">
       <div>
-        <div class="badge">
+        <div class="badge anim-item" style="--d: 0.18s;">
           <span class="badge-dot"></span>
           Public Service &bull; Vision &bull; Leadership
         </div>
 
-        <h1 class="hero-title">Dev Raj <span>Tamang</span></h1>
-        <p class="hero-tagline">Working together for transparent governance and community progress.</p>
-        <p class="hero-subtitle">
+        <h1 class="hero-title anim-item" style="--d: 0.28s;">Dev Raj <span>Tamang</span></h1>
+        <p class="hero-tagline anim-item" style="--d: 0.38s;">Working together for transparent governance and community progress.</p>
+        <p class="hero-subtitle anim-item" style="--d: 0.48s;">
           Committed to listening closely to citizens, strengthening local infrastructure, and building practical opportunities for every family and youth in our community.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions anim-item" style="--d: 0.58s;">
           <a href="priorities.html" class="btn btn-primary">View Priorities</a>
         </div>
 
         <div class="stats">
-          <div class="stat-item"><strong>10+</strong><span>Years in Service</span></div>
-          <div class="stat-item"><strong>50+</strong><span>Community Initiatives</span></div>
-          <div class="stat-item"><strong>100%</strong><span>Open &amp; Accountable</span></div>
+          <div class="stat-item anim-item" style="--d: 0.68s;"><strong>10+</strong><span>Years in Service</span></div>
+          <div class="stat-item anim-item" style="--d: 0.76s;"><strong>50+</strong><span>Community Initiatives</span></div>
+          <div class="stat-item anim-item" style="--d: 0.84s;"><strong>100%</strong><span>Open &amp; Accountable</span></div>
         </div>
       </div>
 
-      <div class="hero-media-wrap">
+      <div class="hero-media-wrap" style="--d: 0.32s;">
         <div class="hero-media">
           <img src="photo.jpeg" alt="Dev Raj Tamang">
         </div>
-        <div class="portrait-card">
+        <div class="portrait-card" style="--d: 0.68s;">
           <strong>Dev Raj Tamang</strong>
           <span>Serving the People</span>
         </div>
